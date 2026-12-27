@@ -1,0 +1,15 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+arr = np.load("operation_blackout_encoded_array.npy")
+print(arr.shape, arr.dtype, np.unique(arr))
+matrix = arr.reshape(64, 64)
+plt.imshow(matrix, cmap="gray")
+plt.show()   # (4096,) uint8 [0 1]
+plt.imshow(matrix.T, cmap="gray")
+plt.show()
+decoded = arr[::-1].reshape(64, 64).T
+
+plt.imshow(decoded, cmap="gray")
+plt.axis("off")
+plt.show()
