@@ -1,0 +1,86 @@
+# MQ135 Gas Sensor: Datasheet Report
+
+## 1. Overview and Features
+
+The MQ135 is a tin dioxide (SnO₂) semiconductor gas sensor for air quality control in buildings and offices. It is suited to detecting NH₃, NOx, alcohol, benzene, smoke and CO₂.
+
+- Wide detecting scope
+- Fast response and high sensitivity
+- Stable and long life
+- Simple drive circuit
+
+## 2. Specifications
+
+### 2.1 Standard work conditions
+
+| Symbol | Parameter | Value | Remarks |
+| --- | --- | --- | --- |
+| V_C | Circuit voltage | 5 V ± 0.1 | AC or DC |
+| V_H | Heating voltage | 5 V ± 0.1 | AC or DC |
+| R_L | Load resistance | Adjustable | |
+| R_H | Heater resistance | 33 Ω ± 5% | Room temperature |
+| P_H | Heating consumption | < 800 mW | |
+
+### 2.2 Environmental conditions
+
+| Symbol | Parameter | Value | Remarks |
+| --- | --- | --- | --- |
+| T_ao | Operating temperature | −10 to 45 °C | |
+| T_as | Storage temperature | −20 to 70 °C | |
+| R_H | Relative humidity | < 95% RH | |
+| O₂ | Oxygen concentration | 21% (standard) | Affects sensitivity; minimum over 2% |
+
+### 2.3 Sensitivity characteristics
+
+| Parameter | Value |
+| --- | --- |
+| Sensing resistance, Rs (100 ppm NH₃) | 30 kΩ to 200 kΩ |
+| Concentration slope rate, α (200/50 ppm NH₃) | ≤ 0.65 |
+| Standard test conditions | 20 ± 2 °C, 65 ± 5% RH, V_C = V_H = 5 V ± 0.1 |
+| Preheat time | Over 24 hours |
+
+| Gas | Rated detection range |
+| --- | --- |
+| NH₃ | 10 to 300 ppm |
+| Benzene | 10 to 1000 ppm |
+| Alcohol | 10 to 300 ppm |
+
+## 3. Structure and Materials
+
+| No. | Part | Material |
+| --- | --- | --- |
+| 1 | Gas sensing layer | SnO₂ |
+| 2 | Electrode | Au |
+| 3 | Electrode line | Pt |
+| 4 | Heater coil | Ni-Cr alloy |
+| 5 | Tubular ceramic | Al₂O₃ |
+| 6 | Anti-explosion network | Stainless steel gauze (SUS316, 100-mesh) |
+| 7 | Clamp ring | Copper, Ni plated |
+| 8 | Resin base | Bakelite |
+| 9 | Tube pin | Copper, Ni plated |
+
+## 4. Calibration Curves
+
+![MQ135 calibration curves for NH3, CO2 and benzene](mq135_calibration_curves.png)
+
+*Figure 1: MQ135 calibration curves (Rs/R0 against gas concentration)*
+The curves follow a power law, where R0 is the reference resistance used for calibration:
+
+**Rs/R0 = a × C^(−k)**, or inversely, **C = (a / (Rs/R0))^(1/k)**
+
+C is the gas concentration in ppm. The k values come from the chart. The a values are derived here from the 500 ppm points.
+
+| Gas | a | k | Rs/R0 at 50 ppm | at 100 ppm | at 500 ppm |
+| --- | --- | --- | --- | --- | --- |
+| NH₃ | 75.6 | 0.778 | 3.6 | 2.2 | 0.6 |
+| CO₂ | 77.3 | 0.757 | 4.0 | 2.5 | 0.7 |
+| Benzene | 77.0 | 0.699 | 5.0 | 3.0 | 1.0 |
+
+At 100 ppm, the fitted curves give about 2.10 (NH₃), 2.37 (CO₂) and 3.08 (benzene). These differ from the plotted points by roughly 3 to 5%.
+
+## 5. Application Notes
+
+- **Heater load:** at 5 V and 33 Ω, the heater draws about 152 mA (758 mW). Size the power supply accordingly.
+- **Reading Rs:** with the usual voltage-divider circuit (not shown in the supplied pages), Rs = R_L × (V_C − V_out) / V_out, where V_out is measured across R_L.
+- **Calibration:** preheat for over 24 hours, then determine R0 for your own sensor in a known reference environment.
+- **Selectivity:** the sensor responds to several gases, so a single reading cannot identify which gas is present.
